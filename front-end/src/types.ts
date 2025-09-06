@@ -20,8 +20,12 @@ export type comumValues = {
 	canSeePassIcon: React.ElementType;
 	cantSeePassIcon: React.ElementType;
 	userIcon: React.ElementType;
+	loginPageName?: string;
+	signUpPageName?: string;
+	homePageName?: string;
 };
 
+// Standard theme
 export const std: comumValues = {
   bgColour: "bg-slate-950",
   buttonColour: "bg-blue-500",
@@ -30,7 +34,7 @@ export const std: comumValues = {
   headerTextColour: "text-white",
   titleFormat: "font-bold text-3xl",
   center: "flex justify-center items-center",
-  logo: "src/assets/react.svg",
+  logo: "src/assets/logo.svg",
   box: "flex flex-col bg-white border border-slate-700 shadow-md rounded-md",
   input: "bg-slate-200 border rounded-md",
   inputCuston: "flex items-center bg-slate-200 gap-4 p-2 shadow-md",
@@ -41,4 +45,7 @@ export const std: comumValues = {
   canSeePassIcon: Eye,
   cantSeePassIcon: EyeClosed,
   userIcon: User,
+  loginPageName: "Transcendence | Login",
+  signUpPageName: "Transcendence | Sign Up",
+  homePageName: "Transcendence | Home",
 };

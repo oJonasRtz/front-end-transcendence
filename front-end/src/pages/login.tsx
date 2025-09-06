@@ -16,12 +16,13 @@ export function Login() {
   const [password, setPassword] = useState<string>();
   const [email, setEmail] = useState<string>();
 
-	const theme: comumValues = useTheme();
+  const theme: comumValues = useTheme();
 
   return (
     <div className="flex flex-col h-screen p-4">
+      <title>{theme.loginPageName}</title>
       <div className={`${theme.center} flex-1`}>
-        <Box >
+        <Box>
           <h1
             className={`${theme.titleFormat} ${theme.center} ${theme.fontColour2} relative top-10`}
           >
@@ -31,7 +32,6 @@ export function Login() {
             <div className={theme.inputCuston}>
               <theme.mailIcon className={`${theme.iconsCuston}`} />
               <Input
-                
                 className="h-20 flex-1"
                 placeholder="Email address"
                 onChange={(e) => setEmail(e.target.value)}
@@ -40,7 +40,6 @@ export function Login() {
             <div className={theme.inputCuston}>
               <theme.passIcon className={`${theme.iconsCuston}`} />
               <Input
-                
                 className="h-20 flex-1"
                 placeholder="Password"
                 type={pass}
@@ -79,9 +78,7 @@ export function Login() {
               Remember me
             </button>
             <div className="relative top-10 flex flex-col p-4 gap-2">
-              <Button  onClick={() => navigate("/home")}>
-                Sign in
-              </Button>
+              <Button onClick={() => navigate("/home")}>Sign in</Button>
               <button
                 className="underline"
                 onClick={() => navigate("/sign-up")}

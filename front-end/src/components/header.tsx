@@ -7,11 +7,9 @@ export function Header({ children }: { children?: React.ReactNode }) {
 
   return (
     <>
-      <div
-        className={`${theme.titleFormat} ${theme.headerTextColour} flex p-4 gap-4 border-b shadow-md`}
-      >
+      <div className={`flex p-4 shadow-md`}>
         <img src={theme.logo} alt="Logo"/>
-        TRANSCENDENCE
+        <h1 className={`${theme.titleFormat} ${theme.headerTextColour} ${theme.center} w-screen`}>TRANSCENDENCE</h1>
       </div>
       {children}
     </>

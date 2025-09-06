@@ -20,6 +20,7 @@ export function SignUp() {
 
   return (
     <div className="flex flex-col h-screen p-4">
+      <title>{theme.signUpPageName}</title>
       <div className={`${theme.fontColour} ${theme.center} flex-1`}>
         <Box>
           <h1
@@ -31,7 +32,6 @@ export function SignUp() {
             <div className={`${theme.inputCuston} h-20`}>
               <theme.userIcon className={`${theme.iconsCuston}`} />
               <Input
-                
                 className={`${inputClassName} flex-1`}
                 placeholder="Name"
                 onChange={(e) => setName(e.target.value)}
@@ -40,7 +40,6 @@ export function SignUp() {
             <div className={`${theme.inputCuston} h-20`}>
               <theme.mailIcon className={`${theme.iconsCuston}`} />
               <Input
-                
                 className={`${inputClassName} flex-1`}
                 placeholder="Email"
                 onChange={(e) => setEmail(e.target.value)}
@@ -49,7 +48,6 @@ export function SignUp() {
             <div className={`${theme.inputCuston} h-20`}>
               <theme.passIcon className={`${theme.iconsCuston}`} />
               <Input
-                
                 className={`${inputClassName} flex-1`}
                 placeholder="Password"
                 type={pass}
@@ -69,9 +67,7 @@ export function SignUp() {
               </button>
             </div>
             <div className="flex flex-col relative top-8 p-4 gap-2">
-              <Button  onClick={() => navigate("/home")}>
-                Sign up
-              </Button>
+              <Button onClick={() => navigate("/home")}>Sign up</Button>
               <button
                 className={`${theme.fontColour2} underline`}
                 onClick={() => {
