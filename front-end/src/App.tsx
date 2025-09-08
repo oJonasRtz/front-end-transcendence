@@ -9,17 +9,23 @@ import { Header } from "./components/header";
 function App() {
   return (
     <themeContext.Provider value={std}>
-      <div className={`${std.bgColour} flex flex-col h-screen`}>
-        <Header>
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Navigate to="/login" replace />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/sign-up" element={<SignUp />} />
-              <Route path="/home" element={<Home />} />
-            </Routes>
-          </BrowserRouter>
-        </Header>
+      <div
+        className={`${std.bgColour} flex flex-col min-h-screen relative`}
+        style={{
+          backgroundImage: "url('./src/assets/background_desktop.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/sign-up" element={<SignUp />} />
+            <Route path="/home" element={<Home />} />
+          </Routes>
+        </BrowserRouter>
       </div>
     </themeContext.Provider>
   );

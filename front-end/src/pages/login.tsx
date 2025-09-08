@@ -5,90 +5,89 @@ import type { comumValues } from "../types";
 import { useState } from "react";
 import { Button } from "../components/button";
 import { useTheme } from "../context/theme";
+import { ArrowRight } from "lucide-react";
 
 export function Login() {
   const navigate = useNavigate();
-  const [check, setCheck] = useState<string>("bg-slate-200");
+  const [check, setCheck] = useState<boolean>(false);
   const [seePass, setSeePass] = useState<boolean>(false);
-  const [pass, setPass] = useState<string>("password");
+  const [passFocus, setPassFocus] = useState<boolean>(false);
 
   //infos
-  const [password, setPassword] = useState<string>();
-  const [email, setEmail] = useState<string>();
+  const [password, setPassword] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
 
   const theme: comumValues = useTheme();
 
   return (
-    <div className="flex flex-col h-screen p-4">
-      <title>{theme.loginPageName}</title>
-      <div className={`${theme.center} flex-1`}>
-        <Box>
-          <h1
-            className={`${theme.titleFormat} ${theme.center} ${theme.fontColour2} relative top-10`}
+    <div className="flex flex-col p-4 gap-2">
+      <form className={`${theme.center} min-h-screen`}>
+        <Box className="absolute w-full max-w-sm min-h-[30rem]">
+          <h1 className={`${theme.center} font-bold text-xl`}>Sign in</h1>
+          <Input
+            className="bg-slate-100 p-2 w-full rounded-sm"
+            placeholder="EMAIL"
+            onChange={(e) => {
+              setEmail(e.target.value);
+            }}
+			value={email}
+          />
+          <Input
+            className="bg-slate-100 p-2 w-full rounded-sm"
+            placeholder="PASSWORD"
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+            type="password"
+			value={password}
+			onFocus={() => setPassFocus(true)}
+			onBlur={() => setPassFocus(false)}
+          />
+			<button>
+				{passFocus === true ? seePass ? <theme.canSeePassIcon/> : <theme.cantSeePassIcon/> : null}
+			</button>
+
+          <button
+            className="flex gap-2"
+            onClick={() => {
+              setCheck(check === true ? false : true);
+            }}
           >
-            Login
-          </h1>
-          <div className="relative flex flex-col gap-4 p-4">
-            <div className={theme.inputCuston}>
-              <theme.mailIcon className={`${theme.iconsCuston}`} />
-              <Input
-                className="h-20 flex-1"
-                placeholder="Email address"
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div className={theme.inputCuston}>
-              <theme.passIcon className={`${theme.iconsCuston}`} />
-              <Input
-                className="h-20 flex-1"
-                placeholder="Password"
-                type={pass}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                }}
-              />
-              <button
-                onClick={() => {
-                  setSeePass(seePass ? false : true);
-                  setPass(pass === "password" ? "text" : "password");
-                }}
-              >
-                {seePass === true ? (
-                  <theme.canSeePassIcon className={`${theme.iconsCuston}`} />
-                ) : (
-                  <theme.cantSeePassIcon className={`${theme.iconsCuston}`} />
-                )}
-              </button>
-            </div>
-            <button
-              className="flex gap-4 underline"
-              onClick={() => {
-                setCheck(
-                  check === "bg-slate-200" ? theme.buttonColour : "bg-slate-200"
-                );
-              }}
+            <div
+              className={`${
+                check ? "bg-red-500" : "bg-slate-200"
+              } w-5 h-5 rounded-md`}
             >
-              <div
-                className={`h-5 w-5 ${check} flex items-center justify-center`}
-              >
-                {check !== "bg-slate-200" && (
-                  <theme.checkIcon className="w-4 h-4 text-white" />
-                )}
-              </div>
-              Remember me
-            </button>
-            <div className="relative top-10 flex flex-col p-4 gap-2">
-              <Button onClick={() => navigate("/home")}>Sign in</Button>
-              <button
-                className="underline"
-                onClick={() => navigate("/sign-up")}
-              >
-                Sign up
-              </button>
+              {check ? (
+                <theme.checkIcon
+                  className={`${theme.center} w-5 h-5 text-white`}
+                />
+              ) : null}
             </div>
-          </div>
+            Stay signed in
+          </button>
+          <button
+            className={`${theme.center}`}
+            onClick={() => navigate("/home")}
+          >
+            <div
+              className={`w-10 h-10 ${
+                password !== "" && email !== ""
+                  ? "bg-red-500 text-white"
+                  : "bg-white text-slate-200 border border-slate-200"
+              } rounded-xl flex justify-center items-center`}
+            >
+              <ArrowRight />
+            </div>
+          </button>
+          <button
+            className="text-slate-400"
+            onClick={() => navigate("/sign-Up")}
+          >
+            Create account
+          </button>
         </Box>
-      </div>
+      </form>
     </div>
   );
 }

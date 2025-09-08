@@ -6,7 +6,7 @@ export function Box({ children, className }: { children?: React.ReactNode } & { 
 	const theme: comumValues = useTheme();
 
 	return (
-		<div className={`${theme.box} ${className} w-3/12 h-3/4 p-4 gap-20 ${theme.fontColour2}`}>
+		<div className={`${theme.box} ${className} flex flex-col bg-white gap-6 p-4 ${theme.fontColour2}`}>
 			{children}
 		</div>
 	);

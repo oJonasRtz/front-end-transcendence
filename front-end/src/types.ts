@@ -1,5 +1,5 @@
 import type React from "react";
-import { Mail, Lock, Check, Eye, EyeClosed, User } from "lucide-react";
+import { Mail, Lock, Check, Eye, EyeOff, User } from "lucide-react";
 
 export type comumValues = {
 	bgColour: string;
@@ -27,23 +27,23 @@ export type comumValues = {
 
 // Standard theme
 export const std: comumValues = {
-  bgColour: "bg-slate-950",
-  buttonColour: "bg-blue-500",
+  bgColour: "bg-gray-800",
+  buttonColour: "",
   fontColour: "text-white",
   fontColour2: "text-black",
   headerTextColour: "text-white",
   titleFormat: "font-bold text-3xl",
   center: "flex justify-center items-center",
-  logo: "src/assets/logo.svg",
+  logo: "src/assets/logo.png",
   box: "flex flex-col bg-white border border-slate-700 shadow-md rounded-md",
   input: "bg-slate-200 border rounded-md",
   inputCuston: "flex items-center bg-slate-200 gap-4 p-2 shadow-md",
-  iconsCuston: "text-blue-500 w-15 h-15 stroke-current",
+  iconsCuston: "text-black w-15 h-15 stroke-current",
   mailIcon: Mail,
   passIcon: Lock,
   checkIcon: Check,
   canSeePassIcon: Eye,
-  cantSeePassIcon: EyeClosed,
+  cantSeePassIcon: EyeOff,
   userIcon: User,
   loginPageName: "Transcendence | Login",
   signUpPageName: "Transcendence | Sign Up",

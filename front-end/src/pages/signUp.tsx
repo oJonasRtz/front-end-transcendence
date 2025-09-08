@@ -29,26 +29,26 @@ export function SignUp() {
             Sign up
           </h1>
           <div className="relative flex flex-col p-4 gap-4 ">
-            <div className={`${theme.inputCuston} h-20`}>
+            <div className={`${theme.inputCuston}`}>
               <theme.userIcon className={`${theme.iconsCuston}`} />
               <Input
-                className={`${inputClassName} flex-1`}
+                className={`${inputClassName}`}
                 placeholder="Name"
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
-            <div className={`${theme.inputCuston} h-20`}>
+            <div className={`${theme.inputCuston}`}>
               <theme.mailIcon className={`${theme.iconsCuston}`} />
               <Input
-                className={`${inputClassName} flex-1`}
+                className={`${inputClassName}`}
                 placeholder="Email"
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
-            <div className={`${theme.inputCuston} h-20`}>
+            <div className={`${theme.inputCuston}`}>
               <theme.passIcon className={`${theme.iconsCuston}`} />
               <Input
-                className={`${inputClassName} flex-1`}
+                className={`${inputClassName}`}
                 placeholder="Password"
                 type={pass}
                 onChange={(e) => setPassword(e.target.value)}

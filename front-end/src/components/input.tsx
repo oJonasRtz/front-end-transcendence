@@ -1,25 +1,50 @@
-import type React from "react";
+import React, { useState } from "react";
 import { useTheme } from "../context/theme";
 import type { comumValues } from "../types";
 
 export function Input({
   className,
   placeholder,
-  type,
+  type = "text",
+  value,
   onChange,
+  required,
 }: {
   className?: string;
   placeholder?: string;
   type?: string;
+  value?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  required?: boolean;
 }) {
   const theme: comumValues = useTheme();
+  const [isFocused, setIsFocused] = useState(false);
+  const isActive: boolean = (value ?? "").length > 0 || isFocused;
+	
   return (
-    <input
-      className={`${className} ${theme.input} p-2`}
-      placeholder={placeholder}
-      type={type}
-      onChange={onChange}
-    />
+    <div className={`relative w-full`}>
+      <input
+        id={placeholder}
+        type={type}
+        value={value}
+        onChange={onChange}
+        required={required}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        placeholder=" "
+        className={className}
+      />
+      {placeholder && (
+        <label
+          htmlFor={placeholder}
+          className={`absolute left-4 transition-all duration-200 pointer-events-none
+    ${
+      isActive ? "top-0 text-[10px] text-gray-600" : "top-3 text-base text-gray-400"
+    }`}
+        >
+          {placeholder}
+        </label>
+      )}
+    </div>
   );
 }
