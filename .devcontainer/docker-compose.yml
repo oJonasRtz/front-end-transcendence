@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  transcendence-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../:/workspaces/front-transcendence:cached
+    ports:
+      - "5173:5173"
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    command: sleep infinity
+    networks:
+      - transcendence-network
+
+networks:
+  transcendence-network:
+    driver: bridge
