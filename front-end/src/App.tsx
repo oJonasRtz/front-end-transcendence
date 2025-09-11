@@ -5,6 +5,7 @@ import { SignUp } from "./pages/signUp";
 import { Home } from "./pages/home";
 import { themeContext } from "./context/theme";
 import { Header } from "./components/header";
+import { Footer } from "./components/footer";
 
 function App() {
   return (
@@ -19,14 +20,16 @@ function App() {
         }}
       >
         <Header>
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Navigate to="/login" replace />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/sign-up" element={<SignUp />} />
-              <Route path="/home" element={<Home />} />
-            </Routes>
-          </BrowserRouter>
+          <Footer>
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<Navigate to="/login" replace />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/sign-up" element={<SignUp />} />
+                <Route path="/home" element={<Home />} />
+              </Routes>
+            </BrowserRouter>
+          </Footer>
         </Header>
       </div>
     </themeContext.Provider>
