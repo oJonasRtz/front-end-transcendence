@@ -1,12 +1,12 @@
-version: '3.8'
-
 services:
   transcendence-frontend:
     build:
-      context: .
-      dockerfile: Dockerfile
+      # Use the project root as the build context so the Dockerfile can access the full workspace when needed
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
     volumes:
-      - ../:/workspaces/front-transcendence:cached
+      # On Fedora/SELinux hosts, the :z label ensures the mount has the correct context
+      - ../:/workspaces/front-transcendence:z
     ports:
       - "5173:5173"
       - "3000:3000"

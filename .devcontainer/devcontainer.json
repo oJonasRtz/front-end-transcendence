@@ -1,6 +1,9 @@
 {
   "name": "Transcendence Frontend",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bullseye",
+  // Build with our compose + Dockerfile setup to keep everything consistent
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "transcendence-frontend",
+  "runServices": ["transcendence-frontend"],
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},

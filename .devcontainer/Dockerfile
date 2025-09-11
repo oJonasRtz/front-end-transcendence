@@ -22,13 +22,6 @@ RUN npm install -g \
 # Set the working directory
 WORKDIR /workspaces/front-transcendence
 
-# Copy package files first for better caching
-COPY package*.json ./
-COPY front-end/package*.json ./front-end/
-
-# Install dependencies
-RUN cd front-end && npm install
-
 # Expose the development port
 EXPOSE 5173
 
