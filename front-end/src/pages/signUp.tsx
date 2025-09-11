@@ -80,28 +80,13 @@ export function SignUp() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
-              <div className="relative w-full">
-                <Input
-                  className="bg-slate-100 p-2 w-full rounded-md pr-10"
-                  placeholder="Password"
-                  type={passType}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 text-slate-400"
-                  type="button"
-                  onClick={() => {
-                    setSeePass(!seePass);
-                  }}
-                >
-                  {seePass ? (
-                    <theme.canSeePassIcon />
-                  ) : (
-                    <theme.cantSeePassIcon />
-                  )}
-                </button>
-              </div>
+              <Input
+                className="bg-slate-100 p-2 w-full rounded-md pr-10"
+                placeholder="Password"
+                type={passType}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
               <Input
                 className="bg-slate-100 p-2 w-full rounded-md"
                 placeholder="Confirm password"
