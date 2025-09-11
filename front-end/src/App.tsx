@@ -18,14 +18,16 @@ function App() {
           backgroundRepeat: "no-repeat",
         }}
       >
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/sign-up" element={<SignUp />} />
-            <Route path="/home" element={<Home />} />
-          </Routes>
-        </BrowserRouter>
+        <Header>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Navigate to="/login" replace />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/sign-up" element={<SignUp />} />
+              <Route path="/home" element={<Home />} />
+            </Routes>
+          </BrowserRouter>
+        </Header>
       </div>
     </themeContext.Provider>
   );

@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { useTheme } from "../context/theme";
-import type { comumValues } from "../types";
 
 export function Input({
   className,
@@ -9,6 +7,8 @@ export function Input({
   value,
   onChange,
   required,
+  onPaste,
+  onKeyDown,
 }: {
   className?: string;
   placeholder?: string;
@@ -16,8 +16,9 @@ export function Input({
   value?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   required?: boolean;
+  onPaste?: React.ClipboardEventHandler<HTMLInputElement>;
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
 }) {
-  const theme: comumValues = useTheme();
   const [isFocused, setIsFocused] = useState(false);
   const isActive: boolean = (value ?? "").length > 0 || isFocused;
 	
@@ -33,6 +34,8 @@ export function Input({
         onBlur={() => setIsFocused(false)}
         placeholder=" "
         className={className}
+		onPaste={onPaste}
+		onKeyDown={onKeyDown}
       />
       {placeholder && (
         <label
