@@ -10,8 +10,6 @@ import { FadeIn } from "../components/fadeIn";
 export function Login() {
   const navigate = useNavigate();
   const [check, setCheck] = useState<boolean>(false);
-  const [seePass, setSeePass] = useState<boolean>(false);
-  const [passType, setPassType] = useState<string>("password");
 
   //infos
   const [password, setPassword] = useState<string>("");
@@ -23,9 +21,6 @@ export function Login() {
   useEffect(() => {
     setNextPage(password !== "" && email !== "");
   }, [password, email]);
-  useEffect(() => {
-    setPassType(seePass ? "text" : "password");
-  }, [seePass]);
 
   return (
     <FadeIn>
@@ -54,7 +49,7 @@ export function Login() {
                 onChange={(e) => {
                   setPassword(e.target.value);
                 }}
-                type={passType}
+                type="password"
                 value={password}
               />
               <button
@@ -79,7 +74,7 @@ export function Login() {
               </button>
             </div>
             {/*Passa para a proxima pagina*/}
-            <div className="flex flex-col gap-4 mt-20">
+            <div className="flex flex-col gap-4 mt-10">
               <button
                 className={`${theme.center}`}
                 type="button"
@@ -88,7 +83,7 @@ export function Login() {
                 }}
               >
                 <div
-                  className={`w-10 h-10 ${
+                  className={`w-14 h-14 ${
                     nextPage
                       ? "bg-red-500 text-white"
                       : "bg-white text-slate-200 border border-slate-200"

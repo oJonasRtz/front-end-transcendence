@@ -26,11 +26,7 @@ export function Input({
 
   const isActive = isFocused || (value ?? "").length > 0;
   const theme = useTheme();
-
-  // Detecta se é um campo de senha (por type ou placeholder)
-  const isPasswordField =
-    type === "password" ||
-    placeholder?.toLowerCase().includes("password");
+  const isPasswordField = type === "password" 
 
   const inputType = isPasswordField
     ? showPassword

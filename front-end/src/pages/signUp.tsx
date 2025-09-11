@@ -25,8 +25,6 @@ function getColour(n: number): string {
 
 export function SignUp() {
   const navigate = useNavigate();
-  const [seePass, setSeePass] = useState<boolean>(false);
-  const [passType, setPassType] = useState<string>("password");
   const [nextPage, setNextPage] = useState<boolean>(false);
   const [passMatch, setPassMatch] = useState<boolean>(false);
   //infos
@@ -37,9 +35,6 @@ export function SignUp() {
 
   const theme: comumValues = useTheme();
 
-  useEffect(() => {
-    setPassType(seePass ? "text" : "password");
-  }, [seePass]);
   useEffect(() => {
     setNextPage(
       [email, name, password, password2].every(
@@ -83,7 +78,7 @@ export function SignUp() {
               <Input
                 className="bg-slate-100 p-2 w-full rounded-md pr-10"
                 placeholder="Password"
-                type={passType}
+                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -91,7 +86,7 @@ export function SignUp() {
                 className="bg-slate-100 p-2 w-full rounded-md"
                 placeholder="Confirm password"
                 value={password2}
-                type={passType}
+                type="password"
                 onChange={(e) => setPassword2(e.target.value)}
                 onPaste={(e) => e.preventDefault()}
                 onKeyDown={(e) => {
@@ -126,7 +121,7 @@ export function SignUp() {
                 }}
               >
                 <div
-                  className={`w-10 h-10 ${
+                  className={`w-14 h-14 ${
                     nextPage
                       ? "bg-red-500 text-white"
                       : "bg-white text-slate-200 border border-slate-200"
