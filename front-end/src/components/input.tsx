@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Eye, EyeOff } from "lucide-react"; // ou use seus próprios ícones
 import { useTheme } from "../context/theme";
 
 export function Input({

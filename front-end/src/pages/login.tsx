@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { useTheme } from "../context/theme";
 import { ArrowRight } from "lucide-react";
 import { FadeIn } from "../components/fadeIn";
+import { TextButton } from "../components/textButton";
+import { ArrowButton } from "../components/arrowButton";
 
 export function Login() {
   const navigate = useNavigate();
@@ -18,6 +20,7 @@ export function Login() {
 
   const theme: comumValues = useTheme();
 
+  //Checar o backend aqui no futuro
   useEffect(() => {
     setNextPage(password !== "" && email !== "");
   }, [password, email]);
@@ -52,9 +55,8 @@ export function Login() {
                 type="password"
                 value={password}
               />
-              <button
-                className="flex gap-2 text-white"
-                type="button"
+              <TextButton
+			  	className="flex justify-left gap-2"
                 onClick={() => {
                   setCheck(check === true ? false : true);
                 }}
@@ -71,34 +73,22 @@ export function Login() {
                   ) : null}
                 </div>
                 Remember me
-              </button>
+              </TextButton>
             </div>
             {/*Passa para a proxima pagina*/}
             <div className="flex flex-col gap-4 mt-10">
-              <button
+              <ArrowButton
                 className={`${theme.center}`}
-                type="button"
                 onClick={() => {
                   if (nextPage) navigate("/home");
                 }}
-              >
-                <div
-                  className={`w-14 h-14 ${
-                    nextPage
-                      ? "bg-red-500 text-white"
-                      : "bg-white text-slate-200 border border-slate-200"
-                  } rounded-xl flex justify-center items-center`}
-                >
-                  <ArrowRight />
-                </div>
-              </button>
-              <button
-                type="button"
-                className="text-slate-200"
+                nextPage={nextPage}
+              />
+              <TextButton
                 onClick={() => navigate("/sign-Up")}
               >
                 Create account
-              </button>
+              </TextButton>
             </div>
           </Box>
         </div>
